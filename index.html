@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>H3ro — AI products for real work</title>
+  <meta name="description" content="H3ro builds AI products that take everyday work off people's plates: ESG Hero and Tradies Hero. We also embed engineers with teams to ship AI into their operations.">
+  <meta property="og:title" content="H3ro — AI products for real work">
+  <meta property="og:description" content="We build ESG Hero and Tradies Hero, and help teams ship AI into their operations.">
+  <meta property="og:url" content="https://h3ro.io">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --ink: #14161a;
+      --muted: #5b616b;
+      --line: #e6e3dc;
+      --accent: #e5482f;
+      --accent-ink: #ffffff;
+      --esg: #1f8a5b;
+      --tradies: #e08a12;
+      --fde: #3a5bd9;
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1013;
+        --surface: #17191d;
+        --ink: #f1f0ec;
+        --muted: #a3a8b1;
+        --line: #2a2d33;
+        --accent: #ff5a3f;
+        --esg: #3cc489;
+        --tradies: #f2a63a;
+        --fde: #7d96ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: -0.03em; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; align-items: center; font-size: 15px; }
+    .nav-links a { text-decoration: none; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; background: var(--ink); color: var(--bg) !important; text-decoration: none; font-weight: 600; font-size: 15px; transition: transform .15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.accent { background: var(--accent); color: var(--accent-ink) !important; }
+
+    .hero { padding: 112px 0 96px; }
+    .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+    h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.04; letter-spacing: -0.035em; margin: 0 0 24px; max-width: 14ch; }
+    .lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 46ch; margin: 0 0 36px; }
+
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -0.025em; line-height: 1.15; margin: 0 0 12px; }
+    .section-lead { color: var(--muted); font-size: 18px; margin: 0 0 40px; max-width: 52ch; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+    a.card:hover { transform: translateY(-3px); border-color: var(--c); }
+    .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--c); margin-bottom: 16px; }
+    .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+    .card h3 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 10px; }
+    .card p { color: var(--muted); margin: 0 0 24px; flex: 1; }
+    .card .link { font-weight: 600; color: var(--c); }
+
+    .fde { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+    .fde-box { --c: var(--fde); }
+    @media (max-width: 760px) { .fde { grid-template-columns: 1fr; gap: 24px; } .nav-links a:not(.btn) { display: none; } .hero { padding: 72px 0 64px; } }
+
+    .contact { text-align: center; padding: 96px 0; }
+    .contact h2 { margin-bottom: 16px; }
+    .contact p { color: var(--muted); font-size: 18px; margin: 0 0 32px; }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0; font-size: 14px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="#top">h<span>3</span>ro</a>
+        <div class="nav-links">
+          <a href="#products">Products</a>
+          <a href="#fde">Consulting</a>
+          <a class="btn" href="mailto:contact@h3ro.io">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <p class="eyebrow">H3ro Pte Ltd</p>
+      <h1>AI products that do the busywork.</h1>
+      <p class="lead">We build software that takes everyday admin off people's plates, so they can get on with the work that matters.</p>
+      <a class="btn accent" href="#products">See our products</a>
+    </div>
+
+    <section id="products">
+      <div class="wrap">
+        <h2>Our products</h2>
+        <p class="section-lead">Focused tools for specific jobs, built to work the way our customers already do.</p>
+        <div class="grid">
+          <a class="card" style="--c: var(--esg)" href="https://esghero.io" target="_blank" rel="noopener">
+            <span class="tag">Sustainability</span>
+            <h3>ESG Hero</h3>
+            <p>Turn bills, receipts, spreadsheets and emails into approved ESG records your team can reuse across customer requests, supplier collection and reporting.</p>
+            <span class="link">esghero.io →</span>
+          </a>
+          <a class="card" style="--c: var(--tradies)" href="https://tradieshero.com" target="_blank" rel="noopener">
+            <span class="tag">Trades</span>
+            <h3>Tradies Hero</h3>
+            <p>An AI receptionist for tradies. It answers calls and texts day and night, quotes from your price list and books jobs into your calendar.</p>
+            <span class="link">tradieshero.com →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="fde">
+      <div class="wrap fde">
+        <div>
+          <h2>Forward deployed engineering</h2>
+          <p class="section-lead" style="margin-bottom:0">Our engineers work alongside your team to find where AI can help and build it into how you already operate.</p>
+        </div>
+        <div class="card fde-box">
+          <span class="tag">Consulting</span>
+          <p style="margin-bottom:24px">Have a process that should be automated? Tell us about it.</p>
+          <a class="btn" href="mailto:contact@h3ro.io?subject=Forward%20deployed%20engineering" style="align-self:flex-start">Talk to us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p>Questions, partnerships or projects, we'd love to hear from you.</p>
+        <a class="btn accent" href="mailto:contact@h3ro.io">contact@h3ro.io</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="y">2026</span> H3ro Pte Ltd. Singapore.</span>
+      <a href="mailto:contact@h3ro.io">contact@h3ro.io</a>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
