@@ -3,167 +3,399 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>H3ro — AI products for real work</title>
-  <meta name="description" content="H3ro builds AI products that take everyday work off people's plates: ESG Hero and Tradies Hero. We also embed engineers with teams to ship AI into their operations.">
-  <meta property="og:title" content="H3ro — AI products for real work">
+  <title>H3RO | AI software for sustainability reporting and operations</title>
+  <meta name="description" content="H3RO builds AI software for sustainability reporting, trades businesses and operations teams: ESG Hero, Tradies Hero and forward deployed engineering.">
+  <meta property="og:title" content="H3RO | AI software for sustainability reporting and operations">
   <meta property="og:description" content="We build ESG Hero and Tradies Hero, and help teams ship AI into their operations.">
   <meta property="og:url" content="https://www.h3ro.io">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Inter:wght@700&display=swap" rel="stylesheet">
   <style>
+    /* Hallmark · v2.0.0 · redesign: full · genre: modern-minimal · theme: brand (h3ro wordmark and its red, kept) · job: enquire (hire) · hero: Stage, text on 5, the diagram on 7 · nav: edge-aligned, wordmark, three links and one action · footer: mast, the wordmark over contact and the legal line · signature: the ESG Hero evidence trail, drawn as a labelled system diagram · posture: restrained · surface: tinted */
+    /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P and S, a company page with three offers; led with the one pain ESG Hero settles and drew its real flow instead of a generic product shot */
+    /* Hallmark · reworded hero "AI products that do the busywork." to "Still chasing ESG data by email?" · the user asked for a pain-led headline */
+    /* Hallmark · dropped eyebrow "H3RO Pte Ltd" over the hero, fact kept in the footer · 54 names it */
+    /* Hallmark · reworded footer "Singapore · Malaysia · Australia" to a plain list · 63 names the dots */
+    /* Hallmark · merged the products, consulting and contact sections into one offer table and one closing band · the user asked for a short page */
+    /* Hallmark · sweep: sloplint not run (the downloaded scripts are blocked in this environment); Floor and judged gates walked by hand, render checked at 1280, 1440, 1920 and 375 */
+
     :root {
-      --bg: #fbfaf7;
-      --surface: #ffffff;
-      --ink: #14161a;
-      --muted: #5b616b;
-      --line: #e6e3dc;
-      --accent: #e5482f;
-      --accent-ink: #ffffff;
-      --esg: #1f8a5b;
-      --tradies: #e08a12;
-      --fde: #3a5bd9;
-      --radius: 16px;
+      color-scheme: light dark;
+      --font-display: "Geist", "Inter", system-ui, sans-serif;
+      --font-body: "Geist", "Inter", system-ui, sans-serif;
+      --font-mark: "Inter", system-ui, sans-serif;
+
+      --color-paper: oklch(98.3% 0.005 85);
+      --color-paper-2: oklch(95.4% 0.008 85);
+      --color-surface: oklch(99.2% 0.004 85);
+      --color-ink: oklch(20% 0.012 262);
+      --color-muted: oklch(45% 0.014 262);
+      --color-rule: oklch(89% 0.008 85);
+      --color-rule-strong: oklch(70% 0.012 262);
+      --color-brand: oklch(62.5% 0.2 34);
+      --color-accent: oklch(55.5% 0.19 33);
+      --color-accent-hover: oklch(50% 0.18 33);
+      --color-accent-ink: oklch(98.5% 0.008 34);
+      --color-focus: oklch(57% 0.2 34);
+      --color-band: oklch(21% 0.014 262);
+      --color-band-ink: oklch(96.5% 0.006 85);
+      --color-band-muted: oklch(78% 0.01 262);
+      --shadow-card: 0 1px 2px oklch(20% 0.01 262 / 0.06);
+
+      --text-display: clamp(2.75rem, 1.1rem + 4.1vw, 4.75rem);
+      --text-section: clamp(2.125rem, 1.35rem + 2.3vw, 3.25rem);
+      --text-mark-xl: clamp(4rem, 2rem + 8vw, 9rem);
+      --text-title: clamp(1.375rem, 1.15rem + 0.55vw, 1.5625rem);
+      --text-lead: clamp(1.125rem, 1rem + 0.35vw, 1.3125rem);
+      --text-md: 1rem;
+      --text-sm: 0.875rem;
+
+      --space-2xs: 4px;
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 40px;
+      --space-2xl: 64px;
+      --space-3xl: 96px;
+      --section-gap-s: 120px;
+      --section-gap: 144px;
+
+      --container: 1440px;
+      --gutter: clamp(20px, 4.5vw, 64px);
+      --gap-columns: 32px;
+      --nav-h: 72px;
+      --control-h: 48px;
+      --radius-control: 999px;
+      --radius-card: 12px;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-short: 220ms;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f1013;
-        --surface: #17191d;
-        --ink: #f1f0ec;
-        --muted: #a3a8b1;
-        --line: #2a2d33;
-        --accent: #ff5a3f;
-        --esg: #3cc489;
-        --tradies: #f2a63a;
-        --fde: #7d96ff;
+        --color-paper: oklch(16.5% 0.012 262);
+        --color-paper-2: oklch(20.5% 0.013 262);
+        --color-surface: oklch(19% 0.012 262);
+        --color-ink: oklch(94.5% 0.006 85);
+        --color-muted: oklch(74% 0.012 262);
+        --color-rule: oklch(29% 0.014 262);
+        --color-rule-strong: oklch(52% 0.014 262);
+        --color-brand: oklch(68% 0.19 34);
+        --color-accent: oklch(66% 0.19 34);
+        --color-accent-hover: oklch(71% 0.17 34);
+        --color-accent-ink: oklch(17% 0.02 34);
+        --color-focus: oklch(70% 0.19 34);
+        --color-band: oklch(23% 0.014 262);
+        --color-band-ink: oklch(95% 0.006 85);
+        --color-band-muted: oklch(76% 0.012 262);
+        --shadow-card: 0 1px 2px oklch(5% 0.01 262 / 0.4);
       }
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
     body {
       margin: 0;
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
+      overflow-x: clip;
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: var(--text-md);
+      line-height: 1.55;
+      font-synthesis: none;
       -webkit-font-smoothing: antialiased;
     }
+    ::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+    p { margin: 0; text-wrap: pretty; }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--color-ink);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+    h1 { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.04em; max-width: 12ch; }
+    h2 { font-size: var(--text-section); line-height: 1.06; letter-spacing: -0.035em; max-width: 20ch; }
+    h3 { font-size: var(--text-title); line-height: 1.2; letter-spacing: -0.02em; }
     a { color: inherit; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .lead { font-size: var(--text-lead); line-height: 1.45; color: var(--color-muted); max-width: 34ch; }
 
-    header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .logo { font-weight: 700; font-size: 22px; letter-spacing: -0.03em; text-decoration: none; }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 28px; align-items: center; font-size: 15px; }
-    .nav-links a { text-decoration: none; color: var(--muted); }
-    .nav-links a:hover { color: var(--ink); }
-    .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; background: var(--ink); color: var(--bg) !important; text-decoration: none; font-weight: 600; font-size: 15px; transition: transform .15s ease; }
-    .btn:hover { transform: translateY(-1px); }
-    .btn.accent { background: var(--accent); color: var(--accent-ink) !important; }
+    .mark { font-family: var(--font-mark); font-weight: 700; letter-spacing: -0.04em; text-decoration: none; color: var(--color-ink); }
+    .mark span { color: var(--color-brand); }
 
-    .hero { padding: 112px 0 96px; }
-    .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
-    h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.04; letter-spacing: -0.035em; margin: 0 0 24px; max-width: 14ch; }
-    .lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 46ch; margin: 0 0 36px; }
-
-    section { padding: 72px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -0.025em; line-height: 1.15; margin: 0 0 12px; }
-    .section-lead { color: var(--muted); font-size: 18px; margin: 0 0 40px; max-width: 52ch; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
-    a.card:hover { transform: translateY(-3px); border-color: var(--c); }
-    .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--c); margin-bottom: 16px; }
-    .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
-    .card h3 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 10px; }
-    .card p { color: var(--muted); margin: 0 0 24px; flex: 1; }
-    .card .link { font-weight: 600; color: var(--c); }
-
-    .fde { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
-    .fde-box { --c: var(--fde); }
-    @media (max-width: 760px) { .fde { grid-template-columns: 1fr; gap: 24px; } .nav-links a:not(.btn) { display: none; } .hero { padding: 72px 0 64px; } }
-
-    .contact { text-align: center; padding: 96px 0; }
-    .contact h2 { margin-bottom: 16px; }
-    .contact p { color: var(--muted); font-size: 18px; margin: 0 0 32px; }
-
-    footer { border-top: 1px solid var(--line); padding: 32px 0; font-size: 14px; color: var(--muted); }
-    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: var(--control-h); padding-inline: var(--space-lg);
+      border-radius: var(--radius-control); border: 1px solid transparent;
+      font-family: var(--font-body); font-size: var(--text-md); font-weight: 600; line-height: 1;
+      text-decoration: none; white-space: nowrap; cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .btn-primary { background: var(--color-accent); color: var(--color-accent-ink); }
+    .btn-primary:hover { background: var(--color-accent-hover); }
+    .btn-primary:active { background: var(--color-accent); }
+    .btn-quiet { border-color: var(--color-rule-strong); color: var(--color-ink); background: transparent; }
+    .btn-quiet:hover { border-color: var(--color-ink); }
+    .btn-quiet:active { background: var(--color-paper-2); }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <nav>
-        <a class="logo" href="#top">h<span>3</span>ro</a>
-        <div class="nav-links">
-          <a href="#products">Products</a>
-          <a href="#fde">Consulting</a>
-          <a class="btn" href="mailto:contact@h3ro.io">Contact</a>
-        </div>
+  <style>
+    .nav { position: sticky; top: 0; z-index: 300; background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
+    .nav .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: var(--nav-h); }
+    .nav .mark { font-size: 1.5rem; }
+    .nav-links { display: flex; align-items: center; gap: var(--space-xl); }
+    .nav-links a:not(.btn) { font-size: var(--text-sm); color: var(--color-muted); text-decoration: none; white-space: nowrap; }
+    .nav-links a:not(.btn):hover { color: var(--color-ink); }
+    .nav-links .btn { min-height: 40px; padding-inline: var(--space-md); font-size: var(--text-sm); }
+    @media (max-width: 47.99rem) { .nav-links a:not(.btn) { display: none; } }
+  </style>
+  <header class="nav">
+    <div class="container">
+      <a class="mark" href="#top" aria-label="H3RO home">h<span>3</span>ro</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#fde">Consulting</a>
+        <a class="btn btn-quiet" href="mailto:contact@h3ro.io">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <div class="wrap hero">
-      <p class="eyebrow">H3ro Pte Ltd</p>
-      <h1>AI products that do the busywork.</h1>
-      <p class="lead">We build focused software for compliance and operations, so teams spend less time on admin and more on the work that matters.</p>
-      <a class="btn accent" href="#products">See our products</a>
-    </div>
+    <style>
+      .hero { padding-block: var(--space-2xl) var(--space-xl); min-height: min(calc(100svh - var(--nav-h)), 62rem); display: grid; align-content: center; }
+      .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
+      .hero-copy { display: grid; gap: var(--space-lg); }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
 
-    <section id="products">
-      <div class="wrap">
-        <h2>Our products</h2>
-        <p class="section-lead">Focused tools for specific jobs, built to work the way our customers already do.</p>
-        <div class="grid">
-          <a class="card" style="--c: var(--esg)" href="https://esghero.io" target="_blank" rel="noopener">
-            <span class="tag">Sustainability</span>
-            <h3>ESG Hero</h3>
-            <p>IFRS S1/S2 sustainability reporting for listed companies in Malaysia and Singapore, and the suppliers who feed their data. Track readiness paragraph by paragraph, link climate risks to financial effects, and keep evidence and approvals behind every figure.</p>
-            <span class="link">esghero.io →</span>
-          </a>
-          <a class="card" style="--c: var(--tradies)" href="https://tradieshero.com" target="_blank" rel="noopener">
-            <span class="tag">Trades</span>
-            <h3>Tradies Hero</h3>
-            <p>An AI receptionist for tradies. It answers calls and texts day and night, quotes from your price list and books jobs into your calendar.</p>
-            <span class="link">tradieshero.com →</span>
-          </a>
+      .proof { margin: var(--space-2xl) 0 0; padding: var(--space-lg) 0 0; border-top: 1px solid var(--color-rule); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+      .proof div { display: grid; gap: var(--space-2xs); }
+      .proof dt { font-weight: 600; }
+      .proof dd { margin: 0; color: var(--color-muted); font-size: var(--text-sm); max-width: 32ch; }
+
+      .trail { margin: 0; }
+      .trail-grid { display: grid; grid-template-columns: minmax(0, 1fr) var(--space-xl) minmax(0, 1.5fr) var(--space-xl) minmax(0, 1fr); align-items: stretch; min-height: 440px; }
+      .trail-sources { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(3, 1fr); }
+      .trail-sources li { align-self: center; padding: var(--space-md); border-radius: var(--radius-card); background: var(--color-paper-2); }
+      .trail-sources strong { display: block; font-weight: 600; font-size: var(--text-md); line-height: 1.3; }
+      .trail-sources span { display: block; font-size: var(--text-sm); color: var(--color-muted); line-height: 1.4; }
+      .trail-join { width: 100%; height: 100%; display: block; overflow: visible; }
+      .trail-join path { fill: none; stroke: var(--color-rule-strong); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+      .trail-core { align-self: center; padding: var(--space-lg); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card); }
+      .trail-core h3 { margin-bottom: var(--space-md); }
+      .trail-steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: var(--space-md); }
+      .trail-steps li { counter-increment: step; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-sm); align-items: start; line-height: 1.35; }
+      .trail-steps li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--color-rule-strong); font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+      .trail-steps small { display: block; margin-top: var(--space-2xs); color: var(--color-muted); font-size: var(--text-sm); }
+      .trail-steps code { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; color: var(--color-accent); }
+      .trail-arrow { align-self: center; position: relative; height: 2px; background: var(--color-accent); }
+      .trail-arrow::after { content: ""; position: absolute; right: 0; top: 50%; width: 9px; height: 9px; border-top: 2px solid var(--color-accent); border-right: 2px solid var(--color-accent); transform: translateY(-50%) rotate(45deg); }
+      .trail-arrow.is-join { display: none; }
+      .trail-output { align-self: center; padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-band); color: var(--color-band-ink); }
+      .trail-output strong { display: block; font-size: var(--text-title); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+      .trail-output span { display: block; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-band-muted); line-height: 1.45; }
+
+      @media (max-width: 63.99rem) {
+        .hero { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
+        .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+        .proof { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); margin-top: var(--space-xl); }
+        .trail-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--space-md); }
+        .trail-sources { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+        .trail-sources li { align-self: stretch; padding: var(--space-sm); }
+        .trail-join { display: none; }
+        .trail-arrow, .trail-arrow.is-join { display: block; justify-self: center; width: 2px; height: var(--space-xl); }
+        .trail-arrow::after { right: auto; top: auto; left: 50%; bottom: 0; transform: translateX(-50%) rotate(135deg); }
+      }
+      @media (max-width: 29.99rem) {
+        .trail-sources { grid-template-columns: minmax(0, 1fr); }
+      }
+    </style>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">Still chasing ESG data by email?</h1>
+            <p class="lead">We build AI software for sustainability reporting, trades businesses and operations teams.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#products">See our products</a>
+              <a class="btn btn-quiet" href="mailto:contact@h3ro.io">Talk to us</a>
+            </div>
+          </div>
+
+          <figure class="trail" aria-label="System diagram: how ESG Hero turns scattered source data into an IFRS S1/S2 disclosure with an evidence trail">
+            <div class="trail-grid">
+              <ul class="trail-sources">
+                <li><strong>Supplier spreadsheets</strong><span>Fuel, freight, waste</span></li>
+                <li><strong>Utility bills</strong><span>Power and water</span></li>
+                <li><strong>Emails and PDFs</strong><span>Policies, sign-offs</span></li>
+              </ul>
+              <svg class="trail-join" viewBox="0 0 40 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M0 50 C 22 50, 18 150, 40 150"/>
+                <path d="M0 150 L 40 150"/>
+                <path d="M0 250 C 22 250, 18 150, 40 150"/>
+              </svg>
+              <span class="trail-arrow is-join" aria-hidden="true"></span>
+              <div class="trail-core">
+                <h3>ESG Hero</h3>
+                <ol class="trail-steps">
+                  <li><span>Tagged to its IFRS paragraph<small>Scope 3 under <code>S2 29(a)(i)</code></small></span></li>
+                  <li><span>Evidence attached<small>The source file stays with the figure</small></span></li>
+                  <li><span>Approved by its owner<small>Who signed off, and when</small></span></li>
+                </ol>
+              </div>
+              <span class="trail-arrow" aria-hidden="true"></span>
+              <div class="trail-output">
+                <strong>IFRS S1/S2 disclosure</strong>
+                <span>Every figure traces back to its source.</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <dl class="proof">
+          <div><dt>IFRS S1 and S2</dt><dd>Readiness tracked paragraph by paragraph.</dd></div>
+          <div><dt>Climate risk to money</dt><dd>Each risk linked to its financial effect.</dd></div>
+          <div><dt>Suppliers included</dt><dd>They share their data straight into your report.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <style>
+      .offers { padding-block: var(--section-gap-s); }
+      .offers-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
+      .offers-head .lead { max-width: 36ch; }
+      .offer-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--color-rule); }
+      .offer { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr); gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-xl); border-top: 1px solid var(--color-rule); }
+      .offer h3 { font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.5rem); letter-spacing: -0.03em; }
+      .offer-who { display: block; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+      .offer p { color: var(--color-muted); max-width: 52ch; }
+      .offer-link { justify-self: end; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; white-space: nowrap; }
+      .offer-link:hover { color: var(--color-accent); }
+      @media (max-width: 63.99rem) {
+        .offers { padding-block: var(--space-3xl); }
+        .offers-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); margin-bottom: var(--space-xl); }
+        .offer { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-lg); }
+        .offer-link { justify-self: start; }
+      }
+    </style>
+    <section class="offers" id="products" aria-labelledby="offers-title">
+      <div class="container">
+        <div class="offers-head">
+          <h2 id="offers-title">Two products and an engineering team</h2>
+          <p class="lead">Focused tools for specific jobs, built to work the way our customers already do.</p>
+        </div>
+        <ul class="offer-list">
+          <li class="offer">
+            <div><h3>ESG Hero</h3><span class="offer-who">For listed companies in Malaysia and Singapore, and their suppliers</span></div>
+            <p>IFRS S1/S2 sustainability reporting. Track readiness paragraph by paragraph, link climate risks to financial effects, and keep evidence and approvals behind every figure.</p>
+            <a class="offer-link" href="https://esghero.io" target="_blank" rel="noopener">esghero.io</a>
+          </li>
+          <li class="offer">
+            <div><h3>Tradies Hero</h3><span class="offer-who">For tradies</span></div>
+            <p>An AI receptionist that answers calls and texts day and night, quotes from your price list and books jobs into your calendar.</p>
+            <a class="offer-link" href="https://tradieshero.com" target="_blank" rel="noopener">tradieshero.com</a>
+          </li>
+          <li class="offer" id="fde">
+            <div><h3>Forward deployed engineering</h3><span class="offer-who">For operations teams</span></div>
+            <p>Our engineers work alongside your team to find where AI can help and build it into how you already operate.</p>
+            <a class="offer-link" href="mailto:contact@h3ro.io?subject=Forward%20deployed%20engineering">Talk to us</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <style>
+      .about { padding-block: var(--space-3xl) var(--section-gap); }
+      .about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
+      .about-body { display: grid; gap: var(--space-lg); }
+      .about-body p { font-size: var(--text-lead); line-height: 1.5; max-width: 52ch; }
+      .about-facts { margin: var(--space-md) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+      .about-facts div { padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
+      .about-facts dt { font-size: var(--text-sm); color: var(--color-muted); }
+      .about-facts dd { margin: var(--space-2xs) 0 0; font-weight: 600; }
+      @media (max-width: 63.99rem) {
+        .about { padding-block: var(--space-2xl) var(--space-3xl); }
+        .about-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+        .about-facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+      }
+    </style>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <h2 id="about-title">A Singapore company, founded in 2026</h2>
+        <div class="about-body">
+          <p>Our team pairs years of engineering projects for industrial clients and sustainability work inside listed companies with production software engineering.</p>
+          <p>We start from the job, not the technology, and build tools with the evidence and controls that auditors, customers and regulators expect.</p>
+          <dl class="about-facts">
+            <div><dt>Headquarters</dt><dd>Singapore</dd></div>
+            <div><dt>Markets</dt><dd>Singapore, Malaysia, Australia</dd></div>
+            <div><dt>What we do</dt><dd>AI products and forward deployed engineering</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section id="fde">
-      <div class="wrap fde">
+    <style>
+      .close { background: var(--color-band); color: var(--color-band-ink); padding-block: var(--section-gap-s); }
+      .close-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: end; }
+      .close h2 { color: var(--color-band-ink); max-width: 18ch; }
+      .close p { color: var(--color-band-muted); margin-top: var(--space-md); max-width: 44ch; }
+      .close-action { justify-self: end; }
+      .close a:focus-visible { outline-color: var(--color-band-ink); }
+      @media (max-width: 63.99rem) {
+        .close { padding-block: var(--space-3xl); }
+        .close-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+        .close-action { justify-self: start; }
+      }
+    </style>
+    <section class="close" id="contact" aria-labelledby="close-title">
+      <div class="container close-grid">
         <div>
-          <h2>Forward deployed engineering</h2>
-          <p class="section-lead" style="margin-bottom:0">Our engineers work alongside your team to find where AI can help and build it into how you already operate.</p>
+          <h2 id="close-title">Have a process that should be automated?</h2>
+          <p>Questions, partnerships or projects, we'd love to hear from you.</p>
         </div>
-        <div class="card fde-box">
-          <span class="tag">Consulting</span>
-          <p style="margin-bottom:24px">Have a process that should be automated? Tell us about it.</p>
-          <a class="btn" href="mailto:contact@h3ro.io?subject=Forward%20deployed%20engineering" style="align-self:flex-start">Talk to us</a>
+        <div class="close-action">
+          <a class="btn btn-primary" href="mailto:contact@h3ro.io">Email contact@h3ro.io</a>
         </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <h2>Get in touch</h2>
-        <p>Questions, partnerships or projects, we'd love to hear from you.</p>
-        <a class="btn accent" href="mailto:contact@h3ro.io">contact@h3ro.io</a>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <span>© <span id="y">2026</span> H3ro Pte Ltd · UEN [202646509M] · Singapore | Malaysia | Australia</span>
-      <a href="mailto:contact@h3ro.io">contact@h3ro.io</a>
+  <style>
+    .footer { padding-block: var(--space-3xl) var(--space-xl); }
+    .footer-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xl); align-items: end; padding-bottom: var(--space-xl); border-bottom: 1px solid var(--color-rule); }
+    .footer .mark { font-size: var(--text-mark-xl); line-height: 0.9; }
+    .footer-links { display: flex; gap: var(--space-xl); }
+    .footer-links a { text-decoration: none; white-space: nowrap; }
+    .footer-links a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+    .footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-xl); padding-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+    @media (max-width: 47.99rem) {
+      .footer-top { grid-template-columns: minmax(0, 1fr); }
+      .footer-links { flex-direction: column; gap: var(--space-sm); }
+    }
+  </style>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="mark" href="#top" aria-label="Back to top">h<span>3</span>ro</a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="mailto:contact@h3ro.io">contact@h3ro.io</a>
+          <a href="https://www.linkedin.com/company/h3ro-io" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
+      <div class="footer-legal">
+        <span>© <span id="y">2026</span> H3RO Pte. Ltd., UEN 202646509M</span>
+        <span>Singapore, Malaysia and Australia</span>
+      </div>
     </div>
   </footer>
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
